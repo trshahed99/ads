@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#0A0E1F">
+  <title>Ad Rewards</title>
+
+  <!-- Telegram Mini App SDK: must come before every other script -->
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background glow -->
+  <div class="bg" aria-hidden="true">
+    <span class="orb orb-teal"></span>
+    <span class="orb orb-violet"></span>
+    <span class="orb orb-gold"></span>
+  </div>
+
+  <!-- Reward toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <main class="app">
+
+    <!-- ============ EARN SCREEN ============ -->
+    <section class="screen is-active" id="screen-earn" aria-labelledby="earn-title">
+      <header class="screen-head">
+        <p class="greeting" id="greeting">Hi there</p>
+        <h1 class="screen-title" id="earn-title">Earn coins</h1>
+      </header>
+
+      <div class="vault">
+        <div class="coin" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8L3.5 9.7l5.9-.9L12 3.5z"/>
+          </svg>
+        </div>
+        <p class="vault-label">Your coins</p>
+        <p class="vault-balance" id="balance">0</p>
+        <p class="vault-note">Watch as many ads as you like. Every ad adds coins.</p>
+      </div>
+
+      <h2 class="section-title">View Ads</h2>
+
+      <div class="ad-list">
+        <button class="ad-btn" type="button" data-platform="monetag">
+          <span class="ad-badge" aria-hidden="true">M</span>
+          <span class="ad-info">
+            <span class="ad-name">Monetag</span>
+            <span class="ad-sub" data-sub="monetag">Watch an ad, earn coins</span>
+          </span>
+          <span class="ad-go" aria-hidden="true">
+            <svg class="play" viewBox="0 0 24 24" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+            <span class="spinner"></span>
+          </span>
+        </button>
+
+        <button class="ad-btn" type="button" data-platform="giga">
+          <span class="ad-badge" aria-hidden="true">G</span>
+          <span class="ad-info">
+            <span class="ad-name">Giga.pub</span>
+            <span class="ad-sub" data-sub="giga">Watch an ad, earn coins</span>
+          </span>
+          <span class="ad-go" aria-hidden="true">
+            <svg class="play" viewBox="0 0 24 24" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+            <span class="spinner"></span>
+          </span>
+        </button>
+      </div>
+
+      <p class="status" id="status" role="status" aria-live="polite">Ready when you are.</p>
+    </section>
+
+    <!-- ============ PROFILE SCREEN ============ -->
+    <section class="screen" id="screen-profile" aria-labelledby="profile-title">
+      <header class="screen-head">
+        <h1 class="screen-title" id="profile-title">Profile</h1>
+      </header>
+
+      <div class="card profile-card">
+        <div class="avatar" id="avatar" aria-hidden="true"></div>
+        <div class="profile-meta">
+          <p class="profile-name" id="p-name">Guest</p>
+          <p class="profile-user" id="p-user"></p>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="card stat">
+          <p class="stat-value stat-value-gold" id="p-coins">0</p>
+          <p class="stat-label">Total coins</p>
+        </div>
+        <div class="card stat">
+          <p class="stat-value" id="p-watched">0</p>
+          <p class="stat-label">Ads watched</p>
+        </div>
+      </div>
+
+      <div class="card split">
+        <div class="split-row">
+          <span class="dot dot-monetag"></span>
+          <span class="split-name">Monetag</span>
+          <span class="split-count" id="p-monetag">0</span>
+        </div>
+        <div class="split-row">
+          <span class="dot dot-giga"></span>
+          <span class="split-name">Giga.pub</span>
+          <span class="split-count" id="p-giga">0</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Recent rewards</h2>
+
+      <div class="card history-card">
+        <ul class="history" id="history"></ul>
+        <div class="empty" id="empty">
+          <p class="empty-text">No rewards yet. Watch your first ad to start collecting coins.</p>
+          <button class="link-btn" type="button" data-target="earn">Go to Earn</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom navigation -->
+  <nav class="nav" aria-label="Main">
+    <button class="nav-btn is-active" type="button" data-target="earn" aria-current="page">
+      <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.8v8.4M9.2 12h5.6"/></svg>
+      <span>Earn</span>
+    </button>
+    <button class="nav-btn" type="button" data-target="profile">
+      <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 19.5c.9-3.4 3.9-5.2 7.2-5.2s6.3 1.8 7.2 5.2"/></svg>
+      <span>Profile</span>
+    </button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
