@@ -6,11 +6,11 @@
      ========================================================== */
   const CONFIG = {
     monetag: {
-      zoneId: 'YOUR_MONETAG_ZONE_ID', // Monetag dashboard -> your Telegram Mini App -> zone ID
+      zoneId: '3609456', // Monetag dashboard -> your Telegram Mini App -> zone ID
       reward: 10                      // coins per ad
     },
     giga: {
-      projectId: 'YOUR_GIGA_PROJECT_ID', // Giga.pub dashboard -> your project ID
+      projectId: '9519', // Giga.pub dashboard -> your project ID
       reward: 10
     },
     cooldownMs: 3000,        // short pause after each ad (set 0 to remove)
