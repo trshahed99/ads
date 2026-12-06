@@ -48,31 +48,9 @@
 
       <h2 class="section-title">View Ads</h2>
 
-      <div class="ad-list">
-        <button class="ad-btn" type="button" data-platform="monetag">
-          <span class="ad-badge" aria-hidden="true">M</span>
-          <span class="ad-info">
-            <span class="ad-name">Monetag</span>
-            <span class="ad-sub" data-sub="monetag">Watch an ad, earn coins</span>
-          </span>
-          <span class="ad-go" aria-hidden="true">
-            <svg class="play" viewBox="0 0 24 24" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
-            <span class="spinner"></span>
-          </span>
-        </button>
+      <div class="ad-list" id="ad-list"></div>
 
-        <button class="ad-btn" type="button" data-platform="giga">
-          <span class="ad-badge" aria-hidden="true">G</span>
-          <span class="ad-info">
-            <span class="ad-name">Giga.pub</span>
-            <span class="ad-sub" data-sub="giga">Watch an ad, earn coins</span>
-          </span>
-          <span class="ad-go" aria-hidden="true">
-            <svg class="play" viewBox="0 0 24 24" focusable="false"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
-            <span class="spinner"></span>
-          </span>
-        </button>
-      </div>
+      <p class="status" id="no-ads" hidden>No ads are available right now. Please check back soon.</p>
 
       <p class="status" id="status" role="status" aria-live="polite">Ready when you are.</p>
     </section>
@@ -102,18 +80,8 @@
         </div>
       </div>
 
-      <div class="card split">
-        <div class="split-row">
-          <span class="dot dot-monetag"></span>
-          <span class="split-name">Monetag</span>
-          <span class="split-count" id="p-monetag">0</span>
-        </div>
-        <div class="split-row">
-          <span class="dot dot-giga"></span>
-          <span class="split-name">Giga.pub</span>
-          <span class="split-count" id="p-giga">0</span>
-        </div>
-      </div>
+      <div class="card split" id="split"></div>
+
 
       <h2 class="section-title">Recent rewards</h2>
 
@@ -124,6 +92,17 @@
           <button class="link-btn" type="button" data-target="earn">Go to Earn</button>
         </div>
       </div>
+    </section>
+
+    <!-- ============ ADMIN SCREEN ============ -->
+    <section class="screen" id="screen-admin" aria-labelledby="admin-title">
+      <header class="screen-head">
+        <h1 class="screen-title" id="admin-title">Ad controls</h1>
+        <p class="greeting">Switch each ad type on or off for all users.</p>
+      </header>
+      <div class="card admin-card"><ul class="admin-list" id="admin-list"></ul></div>
+      <button class="primary-btn" type="button" id="admin-save">Save changes</button>
+      <p class="status" id="admin-status" role="status" aria-live="polite"></p>
     </section>
 
   </main>
@@ -137,6 +116,10 @@
     <button class="nav-btn" type="button" data-target="profile">
       <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 19.5c.9-3.4 3.9-5.2 7.2-5.2s6.3 1.8 7.2 5.2"/></svg>
       <span>Profile</span>
+    </button>
+    <button class="nav-btn" type="button" data-target="admin" hidden>
+      <svg viewBox="0 0 24 24" focusable="false"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+      <span>Admin</span>
     </button>
   </nav>
 
