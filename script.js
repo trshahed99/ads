@@ -6,13 +6,14 @@
      ========================================================== */
   const CONFIG = {
     monetag: {
-      zoneId: '3609456', // Monetag dashboard -> your Telegram Mini App -> zone ID
+      zoneId: '12433952', // Monetag dashboard -> your Telegram Mini App -> zone ID
       reward: 10                      // coins per ad
     },
     giga: {
       projectId: '9519', // Giga.pub dashboard -> your project ID
       reward: 10
     },
+    debug: true,             // shows the real error reason under the buttons (set false when live)
     cooldownMs: 3000,        // short pause after each ad (set 0 to remove)
     adTimeoutMs: 180000,     // unlock the buttons if an ad never answers
     historyLimit: 15,        // recent rewards kept in the profile
@@ -40,6 +41,17 @@
   function isConfigured(platform) {
     const id = platform === 'monetag' ? CONFIG.monetag.zoneId : CONFIG.giga.projectId;
     return Boolean(id) && !/^YOUR_/.test(id);
+  }
+
+  function describeError(err) {
+    if (!err) return 'unknown error';
+    if (typeof err === 'string') return err;
+    if (err.message) return err.message;
+    try {
+      return JSON.stringify(err);
+    } catch (e) {
+      return String(err);
+    }
   }
 
   function timeAgo(ts) {
@@ -365,7 +377,10 @@
       giveReward(platform);
       rewarded = true;
     } catch (err) {
-      setStatus('No ad available right now. Please try again in a moment.', 'error');
+      console.warn('[ads] ' + platform + ' failed:', err);
+      let msg = 'No ad available right now. Please try again in a moment.';
+      if (CONFIG.debug) msg += ' [' + platform + ': ' + describeError(err) + ']';
+      setStatus(msg, 'error');
       haptic('error');
     }
 
