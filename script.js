@@ -1,69 +1,14 @@
-const toast = document.getElementById("toast");
-let toastTimer;
-
-function showToast(message) {
-  toast.textContent = message;
-  toast.classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
-}
-
-document.getElementById("themeButton").addEventListener("click", () => {
-  document.body.classList.toggle("glow-mode");
-  showToast(document.body.classList.contains("glow-mode")
-    ? "Extra glow mode চালু হয়েছে ✨"
-    : "আগের glass look ফিরিয়ে আনা হয়েছে");
-});
-
-document.getElementById("profileButton").addEventListener("click", () => {
-  showToast("প্রোফাইল মেনু — এখানে নিজের অপশন যোগ করতে পারো");
-});
-
-document.getElementById("filterButton").addEventListener("click", () => {
-  showToast("ডেমো: এখানে Today / This week / This month filter বসাতে পারো");
-});
-
-document.getElementById("learnButton").addEventListener("click", () => {
-  document.getElementById("features").scrollIntoView({ behavior: "smooth" });
-});
-
-document.getElementById("viewAllButton").addEventListener("click", () => {
-  showToast("এখানে সম্পূর্ণ activity history দেখানো যাবে");
-});
-
-document.getElementById("focusButton").addEventListener("click", () => {
-  showToast("চলো, আজকের লক্ষ্যটা শেষ করি! 🚀");
-});
-
-// Gentle pointer-based tilt for desktop glass cards.
-const cards = document.querySelectorAll(".tilt-card");
-const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-if (canHover) {
-  cards.forEach((card) => {
-    card.addEventListener("pointermove", (event) => {
-      const rect = card.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - 0.5;
-      const y = (event.clientY - rect.top) / rect.height - 0.5;
-      card.style.transform = `perspective(900px) rotateX(${-y * 5}deg) rotateY(${x * 5}deg) translateY(-3px)`;
-    });
-    card.addEventListener("pointerleave", () => {
-      card.style.transform = "";
-    });
-  });
-}
-
-// Animate the visitor number when the page loads.
-const counter = document.querySelector("[data-count]");
-if (counter) {
-  const target = Number(counter.dataset.count);
-  const duration = 1300;
-  const start = performance.now();
-  const tick = (now) => {
-    const progress = Math.min((now - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - progress, 4);
-    counter.textContent = Math.round(target * eased).toLocaleString("en-US");
-    if (progress < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-}
+const API='https://api.shahed.bond', $=id=>document.getElementById(id);let ws,timer;
+function toast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.remove('show'),2800)}
+async function api(path,opts={}){const r=await fetch(API+path,{credentials:'include',headers:{'Content-Type':'application/json',...(opts.headers||{})},...opts});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.detail||`HTTP ${r.status}`);return d}
+function event(s){const e=document.createElement('div');e.className='event';e.textContent=new Date().toLocaleTimeString()+' — '+s;$('events').prepend(e)}
+function dashboard(u){$('login').classList.add('hidden');$('dashboard').classList.remove('hidden');$('logout').classList.remove('hidden');$('name').textContent=u.name||u.email;$('avatar').textContent=(u.name||'S')[0].toUpperCase();connectWS();refresh()}
+function connectWS(){ws=new WebSocket(API.replace(/^http/,'ws')+'/ws/events');ws.onopen=()=>event('Live connection established');ws.onmessage=e=>{try{event(JSON.parse(e.data).message)}catch{event('Backend event')}};ws.onclose=()=>setTimeout(()=>{if(!$('dashboard').classList.contains('hidden'))connectWS()},5000)}
+async function refresh(){try{const s=await api('/api/status');$('tgStatus').textContent=s.telegram.connected?'Connected':'Not connected';$('apiState').textContent='API connected'}catch{$('apiState').textContent='API disconnected'}}
+$('google').onclick=()=>location.href=API+'/api/auth/google';
+$('logout').onclick=async()=>{try{await api('/api/auth/logout',{method:'POST'})}catch(e){toast(e.message)}if(ws)ws.close();$('dashboard').classList.add('hidden');$('login').classList.remove('hidden');$('logout').classList.add('hidden')};
+$('tgRequest').onclick=async()=>{try{const d=await api('/api/telegram/request-code',{method:'POST',body:JSON.stringify({phone:$('tgPhone').value.trim()})});$('tgVerify').classList.remove('hidden');toast(d.message)}catch(e){toast(e.message)}};
+$('tgConfirm').onclick=async()=>{try{const d=await api('/api/telegram/verify-code',{method:'POST',body:JSON.stringify({phone:$('tgPhone').value.trim(),code:$('tgCode').value.trim(),password:$('tg2fa').value})});toast(d.message);refresh()}catch(e){toast(e.message)}};
+async function saveProxy(p){let x=p==='telegram'?'tg':'wa';try{const d=await api('/api/proxy/'+p,{method:'PUT',body:JSON.stringify({host:$(`${x}Host`).value.trim(),port:Number($(`${x}Port`).value),username:$(`${x}User`).value,password:$(`${x}Pass`).value})});$(`${x}Pass`).value='';toast(d.message);event(p+' proxy saved')}catch(e){toast(e.message)}}
+$('saveTg').onclick=()=>saveProxy('telegram');$('saveWa').onclick=()=>saveProxy('whatsapp');
+(async()=>{try{const d=await api('/api/me');$('apiState').textContent='API connected';if(d.authenticated)dashboard(d.user)}catch{$('apiState').textContent='API disconnected'}})();
