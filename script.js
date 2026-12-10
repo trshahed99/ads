@@ -4,7 +4,7 @@
  */
 "use strict";
 
-const API_BASE = "https://api.shahed.bond";
+const API_BASE = "https://dream-vps-python.go.altare.global";
 const $ = (id) => document.getElementById(id);
 
 let socket = null;
