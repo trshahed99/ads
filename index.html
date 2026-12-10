@@ -3,108 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#090d1c" />
-  <title>Liquid Glass — Demo UI</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <title>Sign in · Control Panel</title>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
-<body>
-  <div class="ambient ambient-one"></div>
-  <div class="ambient ambient-two"></div>
-  <div class="ambient ambient-three"></div>
-  <div class="noise"></div>
+<body class="auth-page" data-page="login">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
 
-  <main class="page-shell">
-    <header class="topbar glass">
-      <a class="brand" href="#" aria-label="Home">
-        <span class="brand-mark"><span></span><span></span><span></span></span>
-        <span>luma<span class="brand-dot">.</span></span>
-      </a>
-      <nav class="desktop-nav" aria-label="Main navigation">
-        <a class="active" href="#overview">Overview</a>
-        <a href="#features">Features</a>
-        <a href="#activity">Activity</a>
-      </nav>
-      <div class="top-actions">
-        <button class="icon-button" id="themeButton" aria-label="Toggle glow"><span class="sun-icon">✳</span></button>
-        <button class="profile-chip" id="profileButton">
-          <span class="avatar">S</span><span class="profile-name">Shahed</span><span class="chevron">⌄</span>
-        </button>
-      </div>
-    </header>
-
-    <section class="hero" id="overview">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="live-dot"></span> YOUR PERSONAL SPACE</div>
-        <h1>স্বাগতম,<br><span class="gradient-text">নতুন অভিজ্ঞতায়।</span></h1>
-        <p>একটি শান্ত, সুন্দর এবং স্মার্ট ডিজিটাল স্পেস — যেখানে প্রতিটি মুহূর্তে আছে fluid motion আর glass-এর মায়া।</p>
-        <div class="hero-buttons">
-          <a class="primary-button" href="#features">Explore dashboard <span>↗</span></a>
-          <button class="text-button" id="learnButton">Discover more <span>→</span></button>
-        </div>
-      </div>
-
-      <div class="hero-visual">
-        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-        <div class="orb orb-main"><div class="orb-shine"></div><div class="orb-core"></div></div>
-        <div class="float-tag tag-top glass"><span class="tag-icon">✦</span><span><b>Liquid UI</b><small>Made to feel alive</small></span></div>
-        <div class="float-tag tag-bottom glass"><span class="sound-wave"><i></i><i></i><i></i><i></i><i></i></span><span><b>Soft motion</b><small>Everywhere, naturally</small></span></div>
-      </div>
-    </section>
-
-    <section class="section-heading" id="features">
-      <div><div class="eyebrow">YOUR DASHBOARD</div><h2>এক নজরে সবকিছু<span class="heading-spark">✦</span></h2></div>
-      <button class="filter-button glass" id="filterButton">This week <span>⌄</span></button>
-    </section>
-
-    <section class="stats-grid">
-      <article class="stat-card glass tilt-card">
-        <div class="card-top"><span class="card-icon purple">◈</span><span class="trend">↗ 12.8%</span></div>
-        <p class="stat-label">Total visitors</p><div class="stat-value" data-count="24860">0</div>
-        <div class="mini-chart chart-purple"><i style="height:30%"></i><i style="height:48%"></i><i style="height:40%"></i><i style="height:65%"></i><i style="height:52%"></i><i style="height:78%"></i><i style="height:100%"></i><i style="height:86%"></i><i style="height:94%"></i></div>
-        <span class="card-foot">Compared to last week</span>
-      </article>
-      <article class="stat-card glass tilt-card">
-        <div class="card-top"><span class="card-icon cyan">⌁</span><span class="trend">↗ 8.4%</span></div>
-        <p class="stat-label">Engagement rate</p><div class="stat-value">86.4<span class="unit">%</span></div>
-        <div class="progress-track"><span style="width:86.4%"></span></div>
-        <span class="card-foot">Great! Keep it going</span>
-      </article>
-      <article class="stat-card glass tilt-card">
-        <div class="card-top"><span class="card-icon pink">✧</span><span class="trend negative">↘ 2.1%</span></div>
-        <p class="stat-label">New messages</p><div class="stat-value">1,284</div>
-        <div class="message-bars"><i style="height:40%"></i><i style="height:68%"></i><i style="height:52%"></i><i style="height:88%"></i><i style="height:60%"></i><i style="height:100%"></i><i style="height:76%"></i><i style="height:92%"></i></div>
-        <span class="card-foot">Across all channels</span>
-      </article>
-    </section>
-
-    <section class="lower-grid" id="activity">
-      <article class="activity-card glass">
-        <div class="panel-heading"><div><div class="eyebrow">RECENT UPDATES</div><h3>সাম্প্রতিক অ্যাক্টিভিটি</h3></div><button class="more-button" aria-label="More options">•••</button></div>
-        <div class="activity-list">
-          <div class="activity-item"><span class="activity-symbol purple">✦</span><div class="activity-text"><b>নতুন প্রজেক্ট তৈরি হয়েছে</b><small>আপনার workspace-এ নতুন কিছু যোগ হয়েছে</small></div><time>২ মিনিট আগে</time></div>
-          <div class="activity-item"><span class="activity-symbol cyan">↗</span><div class="activity-text"><b>পারফরম্যান্স বেড়েছে</b><small>এই সপ্তাহে আপনার engagement উন্নত হয়েছে</small></div><time>১ ঘণ্টা আগে</time></div>
-          <div class="activity-item"><span class="activity-symbol pink">♡</span><div class="activity-text"><b>নতুন feedback এসেছে</b><small>আপনার কাজের জন্য একটি প্রশংসা</small></div><time>৩ ঘণ্টা আগে</time></div>
-        </div>
-        <button class="view-all" id="viewAllButton">সব অ্যাক্টিভিটি দেখুন <span>→</span></button>
-      </article>
-
-      <article class="focus-card glass">
-        <div class="focus-glow"></div>
-        <div class="eyebrow">DAILY FOCUS</div>
-        <div class="focus-ring"><div class="ring-inner"><strong>78<span>%</span></strong><small>Completed</small></div></div>
-        <h3>দারুণ এগোচ্ছো!</h3>
-        <p>আজকের লক্ষ্য প্রায় শেষ। আর একটু এগিয়ে যাও।</p>
-        <button class="focus-button" id="focusButton">Continue journey <span>↗</span></button>
-      </article>
-    </section>
-
-    <footer><span>© 2026 LUMA STUDIO</span><span>Crafted with <b>✦</b> and a little fluid magic</span></footer>
+  <main class="glass auth-card">
+    <h1>Unified Control Panel</h1>
+    <p class="muted">Telegram ও WhatsApp এক জায়গা থেকে পরিচালনা করুন।</p>
+    <a id="googleLogin" class="btn btn-google" href="#">Continue with Google</a>
+    <p class="muted small" id="loginNote">শুধু Google দিয়ে সাইন-ইন সম্ভব।</p>
   </main>
 
-  <div class="toast" id="toast" role="status">এটি একটি ডেমো ইন্টারঅ্যাকশন ✨</div>
-  <script src="script.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
