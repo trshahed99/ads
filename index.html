@@ -1,128 +1,110 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-  <meta name="theme-color" content="#0A0E1F">
-  <title>Ad Rewards</title>
-
-  <!-- Telegram Mini App SDK: must come before every other script -->
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090d1c" />
+  <title>Liquid Glass — Demo UI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="ambient ambient-three"></div>
+  <div class="noise"></div>
 
-  <!-- Background glow -->
-  <div class="bg" aria-hidden="true">
-    <span class="orb orb-teal"></span>
-    <span class="orb orb-violet"></span>
-    <span class="orb orb-gold"></span>
-  </div>
-
-  <!-- Reward toast -->
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <main class="app">
-
-    <!-- ============ EARN SCREEN ============ -->
-    <section class="screen is-active" id="screen-earn" aria-labelledby="earn-title">
-      <header class="screen-head">
-        <p class="greeting" id="greeting">Hi there</p>
-        <h1 class="screen-title" id="earn-title">Earn coins</h1>
-      </header>
-
-      <div class="vault">
-        <div class="coin" aria-hidden="true">
-          <svg viewBox="0 0 24 24" focusable="false">
-            <path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.8 6.8 19.6l1-5.8L3.5 9.7l5.9-.9L12 3.5z"/>
-          </svg>
-        </div>
-        <p class="vault-label">Your coins</p>
-        <p class="vault-balance" id="balance">0</p>
-        <p class="vault-note">Watch as many ads as you like. Every ad adds coins.</p>
+  <main class="page-shell">
+    <header class="topbar glass">
+      <a class="brand" href="#" aria-label="Home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span>luma<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a class="active" href="#overview">Overview</a>
+        <a href="#features">Features</a>
+        <a href="#activity">Activity</a>
+      </nav>
+      <div class="top-actions">
+        <button class="icon-button" id="themeButton" aria-label="Toggle glow"><span class="sun-icon">✳</span></button>
+        <button class="profile-chip" id="profileButton">
+          <span class="avatar">S</span><span class="profile-name">Shahed</span><span class="chevron">⌄</span>
+        </button>
       </div>
+    </header>
 
-      <h2 class="section-title">View Ads</h2>
-
-      <div class="ad-list" id="ad-list"></div>
-
-      <p class="status" id="no-ads" hidden>No ads are available right now. Please check back soon.</p>
-
-      <p class="status" id="status" role="status" aria-live="polite">Ready when you are.</p>
-    </section>
-
-    <!-- ============ PROFILE SCREEN ============ -->
-    <section class="screen" id="screen-profile" aria-labelledby="profile-title">
-      <header class="screen-head">
-        <h1 class="screen-title" id="profile-title">Profile</h1>
-      </header>
-
-      <div class="card profile-card">
-        <div class="avatar" id="avatar" aria-hidden="true"></div>
-        <div class="profile-meta">
-          <p class="profile-name" id="p-name">Guest</p>
-          <p class="profile-user" id="p-user"></p>
+    <section class="hero" id="overview">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> YOUR PERSONAL SPACE</div>
+        <h1>স্বাগতম,<br><span class="gradient-text">নতুন অভিজ্ঞতায়।</span></h1>
+        <p>একটি শান্ত, সুন্দর এবং স্মার্ট ডিজিটাল স্পেস — যেখানে প্রতিটি মুহূর্তে আছে fluid motion আর glass-এর মায়া।</p>
+        <div class="hero-buttons">
+          <a class="primary-button" href="#features">Explore dashboard <span>↗</span></a>
+          <button class="text-button" id="learnButton">Discover more <span>→</span></button>
         </div>
       </div>
 
-      <div class="stats">
-        <div class="card stat">
-          <p class="stat-value stat-value-gold" id="p-coins">0</p>
-          <p class="stat-label">Total coins</p>
-        </div>
-        <div class="card stat">
-          <p class="stat-value" id="p-watched">0</p>
-          <p class="stat-label">Ads watched</p>
-        </div>
-      </div>
-
-      <div class="card split" id="split"></div>
-
-
-      <h2 class="section-title">Recent rewards</h2>
-
-      <div class="card history-card">
-        <ul class="history" id="history"></ul>
-        <div class="empty" id="empty">
-          <p class="empty-text">No rewards yet. Watch your first ad to start collecting coins.</p>
-          <button class="link-btn" type="button" data-target="earn">Go to Earn</button>
-        </div>
+      <div class="hero-visual">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="orb orb-main"><div class="orb-shine"></div><div class="orb-core"></div></div>
+        <div class="float-tag tag-top glass"><span class="tag-icon">✦</span><span><b>Liquid UI</b><small>Made to feel alive</small></span></div>
+        <div class="float-tag tag-bottom glass"><span class="sound-wave"><i></i><i></i><i></i><i></i><i></i></span><span><b>Soft motion</b><small>Everywhere, naturally</small></span></div>
       </div>
     </section>
 
-    <!-- ============ ADMIN SCREEN ============ -->
-    <section class="screen" id="screen-admin" aria-labelledby="admin-title">
-      <header class="screen-head">
-        <h1 class="screen-title" id="admin-title">Ad controls</h1>
-        <p class="greeting">Switch each ad type on or off for all users.</p>
-      </header>
-      <div class="card admin-card"><ul class="admin-list" id="admin-list"></ul></div>
-      <button class="primary-btn" type="button" id="admin-save">Save changes</button>
-      <p class="status" id="admin-status" role="status" aria-live="polite"></p>
+    <section class="section-heading" id="features">
+      <div><div class="eyebrow">YOUR DASHBOARD</div><h2>এক নজরে সবকিছু<span class="heading-spark">✦</span></h2></div>
+      <button class="filter-button glass" id="filterButton">This week <span>⌄</span></button>
     </section>
 
+    <section class="stats-grid">
+      <article class="stat-card glass tilt-card">
+        <div class="card-top"><span class="card-icon purple">◈</span><span class="trend">↗ 12.8%</span></div>
+        <p class="stat-label">Total visitors</p><div class="stat-value" data-count="24860">0</div>
+        <div class="mini-chart chart-purple"><i style="height:30%"></i><i style="height:48%"></i><i style="height:40%"></i><i style="height:65%"></i><i style="height:52%"></i><i style="height:78%"></i><i style="height:100%"></i><i style="height:86%"></i><i style="height:94%"></i></div>
+        <span class="card-foot">Compared to last week</span>
+      </article>
+      <article class="stat-card glass tilt-card">
+        <div class="card-top"><span class="card-icon cyan">⌁</span><span class="trend">↗ 8.4%</span></div>
+        <p class="stat-label">Engagement rate</p><div class="stat-value">86.4<span class="unit">%</span></div>
+        <div class="progress-track"><span style="width:86.4%"></span></div>
+        <span class="card-foot">Great! Keep it going</span>
+      </article>
+      <article class="stat-card glass tilt-card">
+        <div class="card-top"><span class="card-icon pink">✧</span><span class="trend negative">↘ 2.1%</span></div>
+        <p class="stat-label">New messages</p><div class="stat-value">1,284</div>
+        <div class="message-bars"><i style="height:40%"></i><i style="height:68%"></i><i style="height:52%"></i><i style="height:88%"></i><i style="height:60%"></i><i style="height:100%"></i><i style="height:76%"></i><i style="height:92%"></i></div>
+        <span class="card-foot">Across all channels</span>
+      </article>
+    </section>
+
+    <section class="lower-grid" id="activity">
+      <article class="activity-card glass">
+        <div class="panel-heading"><div><div class="eyebrow">RECENT UPDATES</div><h3>সাম্প্রতিক অ্যাক্টিভিটি</h3></div><button class="more-button" aria-label="More options">•••</button></div>
+        <div class="activity-list">
+          <div class="activity-item"><span class="activity-symbol purple">✦</span><div class="activity-text"><b>নতুন প্রজেক্ট তৈরি হয়েছে</b><small>আপনার workspace-এ নতুন কিছু যোগ হয়েছে</small></div><time>২ মিনিট আগে</time></div>
+          <div class="activity-item"><span class="activity-symbol cyan">↗</span><div class="activity-text"><b>পারফরম্যান্স বেড়েছে</b><small>এই সপ্তাহে আপনার engagement উন্নত হয়েছে</small></div><time>১ ঘণ্টা আগে</time></div>
+          <div class="activity-item"><span class="activity-symbol pink">♡</span><div class="activity-text"><b>নতুন feedback এসেছে</b><small>আপনার কাজের জন্য একটি প্রশংসা</small></div><time>৩ ঘণ্টা আগে</time></div>
+        </div>
+        <button class="view-all" id="viewAllButton">সব অ্যাক্টিভিটি দেখুন <span>→</span></button>
+      </article>
+
+      <article class="focus-card glass">
+        <div class="focus-glow"></div>
+        <div class="eyebrow">DAILY FOCUS</div>
+        <div class="focus-ring"><div class="ring-inner"><strong>78<span>%</span></strong><small>Completed</small></div></div>
+        <h3>দারুণ এগোচ্ছো!</h3>
+        <p>আজকের লক্ষ্য প্রায় শেষ। আর একটু এগিয়ে যাও।</p>
+        <button class="focus-button" id="focusButton">Continue journey <span>↗</span></button>
+      </article>
+    </section>
+
+    <footer><span>© 2026 LUMA STUDIO</span><span>Crafted with <b>✦</b> and a little fluid magic</span></footer>
   </main>
 
-  <!-- Bottom navigation -->
-  <nav class="nav" aria-label="Main">
-    <button class="nav-btn is-active" type="button" data-target="earn" aria-current="page">
-      <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.8v8.4M9.2 12h5.6"/></svg>
-      <span>Earn</span>
-    </button>
-    <button class="nav-btn" type="button" data-target="profile">
-      <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 19.5c.9-3.4 3.9-5.2 7.2-5.2s6.3 1.8 7.2 5.2"/></svg>
-      <span>Profile</span>
-    </button>
-    <button class="nav-btn" type="button" data-target="admin" hidden>
-      <svg viewBox="0 0 24 24" focusable="false"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
-      <span>Admin</span>
-    </button>
-  </nav>
-
+  <div class="toast" id="toast" role="status">এটি একটি ডেমো ইন্টারঅ্যাকশন ✨</div>
   <script src="script.js"></script>
 </body>
 </html>
